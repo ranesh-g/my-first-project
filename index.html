@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3ea">
+  <title>Tiny Wins — small steps, real progress</title>
+  <style>
+    :root {
+      --ink: #25352f;
+      --muted: #69766e;
+      --cream: #f7f3ea;
+      --paper: #fffdf8;
+      --green: #39745a;
+      --green-dark: #285740;
+      --mint: #e5f0e8;
+      --line: #e8e3d8;
+      --yellow: #f3d889;
+      --shadow: 0 16px 44px #2c493517;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+
+    .wrap { max-width: 1080px; margin: auto; padding: 0 25px; }
+
+    header {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e6e0d5;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -.5px;
+    }
+
+    .brand-mark {
+      height: 36px;
+      width: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--green);
+      color: white;
+      font-size: 20px;
+    }
+
+    nav { display: flex; align-items: center; gap: 8px; }
+
+    nav a {
+      padding: 9px 13px;
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 650;
+      font-size: 14px;
+      border-radius: 10px;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--green-dark);
+      background: var(--mint);
+    }
+
+    .hero {
+      padding: 76px 0 52px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 12px;
+      letter-spacing: 1.6px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 6vw, 68px);
+      line-height: 1.02;
+      letter-spacing: -3px;
+      margin: 14px 0 18px;
+      max-width: 620px;
+    }
+
+    .hero h1 span { color: var(--green); }
+
+    .hero p {
+      font-size: 18px;
+      max-width: 510px;
+      color: var(--muted);
+      margin: 0 0 26px;
+    }
+
+    .btn {
+      border: 0;
+      background: var(--green);
+      color: white;
+      padding: 13px 19px;
+      border-radius: 12px;
+      font-weight: 750;
+      box-shadow: 0 7px 16px #39745a26;
+    }
+
+    .btn:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .btn.secondary { background: var(--mint); color: var(--green-dark); box-shadow: none; }
+
+    .hero-art {
+      min-height: 310px;
+      background: var(--mint);
+      border-radius: 30px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .sun {
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: var(--yellow);
+      right: 33px;
+      top: 26px;
+    }
+
+    .hill {
+      position: absolute;
+      bottom: -75px;
+      width: 120%;
+      height: 200px;
+      background: #9ebba0;
+      border-radius: 50% 50% 0 0;
+      transform: rotate(-6deg);
+    }
+
+    .hill.two {
+      bottom: -118px;
+      background: #6e9b7a;
+      transform: rotate(8deg);
+    }
+
+    .art-note {
+      position: relative;
+      z-index: 1;
+      background: var(--paper);
+      padding: 21px 24px;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      transform: rotate(-3deg);
+      max-width: 250px;
+    }
+
+    .art-note strong { font-size: 16px; }
+    .art-note small { display: block; color: var(--muted); margin-top: 7px; }
+    .spark { font-size: 25px; color: #c28b35; }
+
+    .section { padding: 42px 0 64px; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 20px;
+    }
+
+    .section h2 { font-size: 28px; letter-spacing: -1px; margin: 4px 0; }
+    .section-head p { margin: 0; color: var(--muted); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 22px;
+      border-radius: 18px;
+    }
+
+    .icon { font-size: 25px; }
+    .card h3 { margin: 11px 0 5px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .page { display: none; min-height: calc(100vh - 76px); }
+    .page.active { display: block; }
+
+    .subhero { padding: 52px 0 28px; }
+    .subhero h1 { font-size: 42px; letter-spacing: -2px; margin: 5px 0; }
+    .subhero p { margin: 0; color: var(--muted); }
+
+    .goal-layout {
+      display: grid;
+      grid-template-columns: 1fr .82fr;
+      gap: 20px;
+      padding-bottom: 55px;
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h2 { font-size: 20px; margin: 0 0 18px; }
+    .field { margin-bottom: 14px; }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 750;
+      margin: 0 0 6px;
+    }
+
+    .field input, .field textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 12px;
+      background: white;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .field input:focus, .field textarea:focus { border-color: var(--green); }
+    .field textarea { min-height: 94px; resize: vertical; }
+
+    .goal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+    }
+
+    .goal-name { font-size: 22px; font-weight: 800; }
+
+    .streak {
+      background: #fff4d7;
+      color: #805b15;
+      padding: 7px 11px;
+      border-radius: 12px;
+      font-weight: 750;
+      font-size: 13px;
+    }
+
+    .progress {
+      height: 9px;
+      background: #edf0e9;
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 14px 0 22px;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      background: var(--green);
+      border-radius: 99px;
+      width: 0;
+    }
+
+    .log { padding: 14px 0; border-top: 1px solid var(--line); }
+    .log time { font-size: 12px; color: var(--muted); }
+    .log p { margin: 4px 0 0; }
+    .log-list { max-height: 320px; overflow: auto; }
+    .empty { color: var(--muted); font-size: 14px; padding: 15px 0; }
+    .idea-grid { padding-bottom: 60px; }
+
+    .idea { transition: .15s; }
+    .idea:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+
+    .tag {
+      display: inline-block;
+      background: var(--mint);
+      color: var(--green-dark);
+      border-radius: 99px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-top: 12px;
+    }
+
+    .about { max-width: 720px; padding: 15px 0 70px; }
+    .about .panel { font-size: 17px; }
+
+    .foot {
+      border-top: 1px solid var(--line);
+      padding: 24px 0 36px;
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translate(-50%, 20px);
+      background: var(--ink);
+      color: white;
+      padding: 11px 16px;
+      border-radius: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: .2s;
+    }
+
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 700px) {
+      .wrap { padding: 0 17px; }
+      header { height: auto; min-height: 68px; flex-wrap: wrap; padding: 12px 0; gap: 6px; }
+      .brand { font-size: 18px; }
+      nav { gap: 0; }
+      nav a { font-size: 12px; padding: 8px; }
+      .hero { padding: 49px 0 32px; grid-template-columns: 1fr; gap: 28px; }
+      .hero-art { min-height: 235px; }
+      .hero h1 { font-size: 49px; }
+      .cards { grid-template-columns: 1fr; }
+      .section { padding: 32px 0 45px; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 4px; }
+      .goal-layout { grid-template-columns: 1fr; }
+      .subhero { padding: 38px 0 22px; }
+      .subhero h1 { font-size: 36px; }
+      .foot { gap: 12px; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="#home" aria-label="Tiny Wins home">
+      <span class="brand-mark">✦</span> tiny wins
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#home" data-page="home" class="active">Home</a>
+      <a href="#goal" data-page="goal">My Goal</a>
+      <a href="#ideas" data-page="ideas">Ideas</a>
+      <a href="#about" data-page="about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page active" id="home">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">A little progress adds up</div>
+          <h1>Small steps.<br><span>Real progress.</span></h1>
+          <p>Big goals can feel far away. Tiny Wins helps you celebrate the little things you do along the way.</p>
+          <button class="btn" data-go="goal">Start your first goal →</button>
+        </div>
+        <div class="hero-art" aria-label="Illustration of a note on a sunny hill">
+          <div class="sun"></div>
+          <div class="hill"></div>
+          <div class="hill two"></div>
+          <div class="art-note">
+            <span class="spark">✦</span><br>
+            <strong>Today, I showed up.</strong>
+            <small>That counts as progress.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">How it works</div>
+            <h2>Progress, made manageable</h2>
+          </div>
+          <p>One small action at a time.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="icon">🎯</span>
+            <h3>Pick a goal</h3>
+            <p>Choose something you care about, at your own pace.</p>
+          </article>
+          <article class="card">
+            <span class="icon">✍️</span>
+            <h3>Log a tiny win</h3>
+            <p>Write down one small step you took today.</p>
+          </article>
+          <article class="card">
+            <span class="icon">🌱</span>
+            <h3>Keep growing</h3>
+            <p>Look back at your progress and celebrate showing up.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="goal">
+      <div class="subhero">
+        <div class="eyebrow">Your own pace</div>
+        <h1>My Goal</h1>
+        <p>Choose something meaningful, then celebrate each small step.</p>
+      </div>
+
+      <div class="goal-layout">
+        <div class="panel">
+          <h2>Your goal</h2>
+          <div class="field">
+            <label for="goalInput">What would you like to work on?</label>
+            <input id="goalInput" maxlength="70" placeholder="e.g. Read more books">
+          </div>
+          <div class="field">
+            <label for="reasonInput">Why does this matter to you? (optional)</label>
+            <input id="reasonInput" maxlength="120" placeholder="A little reminder for future you">
+          </div>
+          <button class="btn" id="saveGoal">Save goal</button>
+
+          <hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
+
+          <h2>Log today's tiny win</h2>
+          <div class="field">
+            <label for="winInput">What small step did you take?</label>
+            <textarea id="winInput" maxlength="240" placeholder="Even a few minutes counts…"></textarea>
+          </div>
+          <button class="btn" id="addWin">Add today's win</button>
+        </div>
+
+        <div class="panel">
+          <div class="goal-top">
+            <div>
+              <div class="eyebrow">Your progress</div>
+              <div class="goal-name" id="shownGoal">Your next goal</div>
+            </div>
+            <div class="streak" id="streak">🔥 0 day streak</div>
+          </div>
+
+          <div class="progress"><span id="progressBar"></span></div>
+          <div style="display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:-15px;margin-bottom:18px">
+            <span id="winCount">0 wins recorded</span>
+            <span>Every step counts</span>
+          </div>
+
+          <h2>Recent wins</h2>
+          <div class="log-list" id="logs">
+            <div class="empty">Your wins will show up here. Start with one small step!</div>
+          </div>
+          <button class="btn secondary" id="clearData" style="margin-top:16px;font-size:12px;padding:9px 12px">
+            Clear my data
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="ideas">
+      <div class="subhero">
+        <div class="eyebrow">Need a starting point?</div>
+        <h1>Ideas for tiny wins</h1>
+        <p>Choose one that feels easy enough to start today. You can make it your own.</p>
+      </div>
+      <div class="cards idea-grid" id="ideaGrid"></div>
+    </section>
+
+    <section class="page" id="about">
+      <div class="subhero">
+        <div class="eyebrow">A gentle reminder</div>
+        <h1>About Tiny Wins</h1>
+        <p>A place to notice your progress, one day at a time.</p>
+      </div>
+      <div class="about">
+        <div class="panel">
+          <p>Sometimes a goal feels so big that it’s hard to know where to begin. Tiny Wins is built around a simple idea: a small step still moves you forward.</p>
+          <p>Pick something you want to explore, record the little things you do, and look back when you need a reminder that you’re making progress.</p>
+          <p>There’s no perfect streak to maintain and no score to chase. Take breaks when you need them. Your progress belongs to you.</p>
+          <p style="color:var(--green);font-weight:750;margin-bottom:0">A tiny win is still a win. ✦</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>✦ tiny wins · small steps, real progress</span>
+    <span>Your progress is saved on this device.</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const KEY = 'tiny-wins-v1';
+
+const ideas = [
+  ['📚', 'Read a little', 'Read two pages or a few paragraphs of a book.', 'Reading'],
+  ['🎨', 'Make a mark', 'Draw a tiny doodle, even if it’s just a shape.', 'Creativity'],
+  ['🌍', 'Learn one word', 'Pick up one new word in a language you’re learning.', 'Learning'],
+  ['🧘', 'Take a pause', 'Try three slow breaths and notice how you feel.', 'Wellbeing'],
+  ['🚶', 'Step outside', 'Take a short walk or spend five minutes outdoors.', 'Movement'],
+  ['🧹', 'Reset one spot', 'Tidy one small surface or put away five things.', 'Everyday'],
+  ['🎸', 'Practice a bit', 'Spend five minutes with an instrument or a new skill.', 'Practice'],
+  ['💌', 'Reach out', 'Send a kind message to someone you care about.', 'Connection'],
+  ['💧', 'Care for yourself', 'Have a glass of water or get ready for bed a little earlier.', 'Wellbeing']
+];
+
+let data = load();
+
+function load() {
+  try {
+    return JSON.parse(localStorage.getItem(KEY)) || { goal: '', reason: '', wins: [] };
+  } catch {
+    return { goal: '', reason: '', wins: [] };
+  }
+}
+
+function save() {
+  localStorage.setItem(KEY, JSON.stringify(data));
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[char]));
+}
+
+function toast(message) {
+  const element = document.getElementById('toast');
+  element.textContent = message;
+  element.classList.add('show');
+  setTimeout(() => element.classList.remove('show'), 2200);
+}
+
+function go(page) {
+  document.querySelectorAll('.page').forEach(section => {
+    section.classList.toggle('active', section.id === page);
+  });
+
+  document.querySelectorAll('nav a').forEach(link => {
+    link.classList.toggle('active', link.dataset.page === page);
+  });
+
+  location.hash = page;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  if (page === 'goal') render();
+}
+
+document.querySelectorAll('nav a').forEach(link => {
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    go(link.dataset.page);
+  });
+});
+
+document.querySelectorAll('[data-go]').forEach(button => {
+  button.addEventListener('click', () => go(button.dataset.go));
+});
+
+function streakCount() {
+  const days = [...new Set(data.wins.map(win => win.day))].sort().reverse();
+  if (!days.length) return 0;
+
+  let count = 0;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  for (const dayString of days) {
+    const difference = Math.round(
+      (today - new Date(dayString + 'T00:00:00')) / 86400000
+    );
+
+    if (difference === count) count++;
+    else if (difference > count) break;
+  }
+
+  return count;
+}
+
+function render() {
+  document.getElementById('goalInput').value = data.goal;
+  document.getElementById('reasonInput').value = data.reason;
+  document.getElementById('shownGoal').textContent = data.goal || 'Your next goal';
+
+  const streak = streakCount();
+  document.getElementById('streak').textContent =
+    `🔥 ${streak} day${streak === 1 ? '' : 's'} in a row`;
+
+  document.getElementById('winCount').textContent =
+    `${data.wins.length} win${data.wins.length === 1 ? '' : 's'} recorded`;
+
+  const progress = data.wins.length
+    ? Math.min(100, Math.max(12, data.wins.length * 12))
+    : 0;
+
+  document.getElementById('progressBar').style.width = progress + '%';
+
+  const logs = document.getElementById('logs');
+
+  if (data.wins.length) {
+    logs.innerHTML = data.wins.slice().reverse().map(win => `
+      <div class="log">
+        <time>${escapeHTML(new Date(win.date).toLocaleDateString(undefined, {
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric'
+        }))}</time>
+        <p>${escapeHTML(win.text)}</p>
+      </div>
+    `).join('');
+  } else {
+    logs.innerHTML = '<div class="empty">Your wins will show up here. Start with one small step!</div>';
+  }
+}
+
+document.getElementById('saveGoal').addEventListener('click', () => {
+  data.goal = document.getElementById('goalInput').value.trim();
+  data.reason = document.getElementById('reasonInput').value.trim();
+  save();
+  render();
+  toast(data.goal ? 'Goal saved ✦' : 'You can add a goal whenever you’re ready');
+});
+
+document.getElementById('addWin').addEventListener('click', () => {
+  const field = document.getElementById('winInput');
+  const text = field.value.trim();
+
+  if (!text) {
+    toast('Write one small win first');
+    field.focus();
+    return;
+  }
+
+  const now = new Date();
+  const day =
+    `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+  data.wins.push({ text, date: now.toISOString(), day });
+  save();
+  field.value = '';
+  render();
+  toast('Tiny win saved. Nice work! ✦');
+});
+
+document.getElementById('clearData').addEventListener('click', () => {
+  if (confirm('Clear your goal and all saved wins from this device?')) {
+    data = { goal: '', reason: '', wins: [] };
+    save();
+    render();
+    toast('Your data has been cleared');
+  }
+});
+
+document.getElementById('ideaGrid').innerHTML = ideas.map(idea => `
+  <article class="card idea">
+    <span class="icon">${idea[0]}</span>
+    <h3>${idea[1]}</h3>
+    <p>${idea[2]}</p>
+    <span class="tag">${idea[3]}</span>
+  </article>
+`).join('');
+
+render();
+
+const initialPage = location.hash.slice(1);
+if (['home', 'goal', 'ideas', 'about'].includes(initialPage)) {
+  go(initialPage);
+}
+</script>
+</body>
+</html>
